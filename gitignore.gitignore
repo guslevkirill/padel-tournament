@@ -1,0 +1,19 @@
+# зависимости
+node_modules/
+
+# база данных
+*.db
+*.db-shm
+*.db-wal
+
+# локальные настройки
+.env
+.env.local
+
+# системный мусор
+.DS_Store
+Thumbs.db
+
+# логи
+*.log
+npm-debug.log*
