@@ -16,7 +16,9 @@ try {
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const db = new DatabaseSync(path.join(__dirname, 'padel.db'));
+const dataDir = process.env.DATA_DIR || __dirname;
+const dbPath = path.join(dataDir, 'padel.db');
+const db = new DatabaseSync(dbPath);
 
 db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
