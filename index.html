@@ -575,20 +575,54 @@ function buildRounds(){
   const n=state.count;
   const rounds=[];
   if(n<2)return rounds;
+
+  const allMatches=[];
   const idx=Array.from({length:n},(_,i)=>i);
   const half=n/2;
+
   for(let r=0;r<n-1;r++){
-    const matches=[];
     for(let i=0;i<half;i++){
-      const aIdx=idx[i], bIdx=idx[n-1-i];
-      const a=state.players[aIdx], b=state.players[bIdx];
-      const court=(i%state.courts)+1;
-      matches.push({ court, aIdx, bIdx, a:{last:a.last,first:a.first}, b:{last:b.last,first:b.first} });
+      const aIdx=idx[i];
+      const bIdx=idx[n-1-i];
+      allMatches.push({ aIdx, bIdx });
     }
-    rounds.push(matches);
     const fixed=idx[0]; const rest=idx.slice(1);
     rest.unshift(rest.pop());
     idx.length=0; idx.push(fixed,...rest);
+  }
+
+  let currentRoundMatches=[];
+  let currentRoundPlayers=new Set();
+  let courtNumber=1;
+
+  for(const match of allMatches){
+    if(courtNumber<=state.courts && !currentRoundPlayers.has(match.aIdx) && !currentRoundPlayers.has(match.bIdx)){
+      currentRoundMatches.push({
+        court:courtNumber,
+        aIdx:match.aIdx,
+        bIdx:match.bIdx,
+        a:{last:state.players[match.aIdx].last,first:state.players[match.aIdx].first},
+        b:{last:state.players[match.bIdx].last,first:state.players[match.bIdx].first}
+      });
+      currentRoundPlayers.add(match.aIdx);
+      currentRoundPlayers.add(match.bIdx);
+      courtNumber++;
+    }else{
+      rounds.push(currentRoundMatches);
+      currentRoundMatches=[{
+        court:1,
+        aIdx:match.aIdx,
+        bIdx:match.bIdx,
+        a:{last:state.players[match.aIdx].last,first:state.players[match.aIdx].first},
+        b:{last:state.players[match.bIdx].last,first:state.players[match.bIdx].first}
+      }];
+      currentRoundPlayers=new Set([match.aIdx,match.bIdx]);
+      courtNumber=2;
+    }
+  }
+
+  if(currentRoundMatches.length>0){
+    rounds.push(currentRoundMatches);
   }
   return rounds;
 }

@@ -16,9 +16,7 @@ try {
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const dataDir = process.env.DATA_DIR || __dirname;
-const dbPath = path.join(dataDir, 'padel.db');
-const db = new DatabaseSync(dbPath);
+const db = new DatabaseSync('/data/padel.db');
 
 db.exec('PRAGMA journal_mode = WAL');
 db.exec('PRAGMA foreign_keys = ON');
@@ -61,8 +59,7 @@ CREATE TABLE IF NOT EXISTS matches (
   player1_id    INTEGER NOT NULL REFERENCES players(id),
   player2_id    INTEGER NOT NULL REFERENCES players(id),
   score1        INTEGER,
-  score2        INTEGER,
-  UNIQUE(tournament_id, round_number, court_number)
+  score2        INTEGER
 );
 
 CREATE INDEX IF NOT EXISTS idx_matches_tournament ON matches(tournament_id);
