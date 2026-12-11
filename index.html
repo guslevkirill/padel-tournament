@@ -92,8 +92,8 @@ input::placeholder{color:#7f8983}
 .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .cal-nav-btn{background:var(--panel2);border:0;color:var(--text);width:40px;height:40px;border-radius:12px;font-size:20px;line-height:1}
 .cal-title{font-weight:650;font-size:17px}
-.cal-weekdays,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal-weekday{text-align:center;font-size:12px;color:var(--muted);padding:6px 0}
+.cal-weekdays,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-day{background:var(--panel2);border:0;color:var(--text);aspect-ratio:1;border-radius:12px;font-size:15px;padding:0}
 .cal-day{background:var(--panel2);border:0;color:var(--text);aspect-ratio:1;border-radius:12px;font-size:15px}
 .cal-day.empty{background:transparent;pointer-events:none}
 .cal-day.selected{background:var(--accent);color:#1b2112;font-weight:700}
