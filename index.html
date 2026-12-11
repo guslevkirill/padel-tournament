@@ -561,7 +561,7 @@ document.getElementById("scoreSave").onclick=async()=>{
 
 function allScoresFilled(){ return state.gridRounds.length > 0 && state.scores.every(r => r.every(m => m.a !== null && m.b !== null)); }
 function computeStandings(){
-  const stats=state.players.slice(0,state.count).map(p=>({ name:`${p.last} ${p.first}`, points:0, wins:0, losses:0 }));
+  const stats=state.players.slice(0,state.count).map((p, i)=>({ idx: i, id: p.id, name:`${p.last} ${p.first}`, points:0, wins:0, losses:0 }));
   state.gridRounds.forEach((round,rIdx)=>{ round.forEach((m,mIdx)=>{ const s=state.scores[rIdx][mIdx]; if(!s||s.a===null)return;
     const a=stats[m.aIdx], b=stats[m.bIdx];
     if(s.a>s.b){ a.wins++; a.points+=3; b.losses++; b.points+=(s.b>=8?1:0); }
@@ -590,7 +590,7 @@ document.getElementById("finishTournament").onclick = async () => {
   try {
     const allMatches=[]; state.gridRounds.forEach((round,rIdx)=>round.forEach((m,i)=>{ const s=state.scores[rIdx][i]; allMatches.push({round_number:rIdx+1,court_number:m.court,score1:s.a,score2:s.b}); }));
     await api(`/api/tournaments/${state.tournamentId}/scores`,'PUT',{matches:allMatches});
-    await api(`/api/tournaments/${state.tournamentId}/finish`,'POST',{standings:stats.map(s=>({player_id:state.players[s.idx].id,points:s.points,wins:s.wins,losses:s.losses}))});
+    await api(`/api/tournaments/${state.tournamentId}/finish`,'POST',{standings:stats.map(s=>({player_id:s.id,points:s.points,wins:s.wins,losses:s.losses}))});
   } catch(e) { alert(e.message); return; }
   
   document.getElementById("checkResults").style.display = 'block';
