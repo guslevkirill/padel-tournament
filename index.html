@@ -25,7 +25,6 @@ h2{font-size:25px;line-height:1.2;margin:8px 0 28px;font-weight:720;letter-spaci
 .primary:active{filter:brightness(.92)}
 .primary:disabled{background:#4a4f4a;color:#8a938a;cursor:not-allowed}
 .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.home .primary{margin-top:22px;max-width:320px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .back{border:0;background:var(--panel);color:var(--text);width:42px;height:42px;border-radius:13px;font-size:22px}
 .step{font-size:13px;color:var(--muted)}
@@ -60,6 +59,7 @@ input::placeholder{color:#7f8983}
 .player-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .player-row:last-child{border-bottom:0;padding-bottom:0}
 .player-name{font-size:15px;overflow-wrap:anywhere}
+.empty{color:var(--muted);font-size:14px;text-align:center;margin-top:20px}
 .error{color:var(--danger);font-size:13px;margin-top:8px;min-height:17px}
 .round-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
 .round-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
@@ -113,6 +113,12 @@ input::placeholder{color:#7f8983}
 .score-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .score-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 0;border-radius:8px;font-size:14px;font-weight:600}
 .score-btn.selected{background:var(--accent);color:#1b2112;border-color:var(--accent)}
+
+/* Главное меню */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:320px;margin-top:22px}
+.menu-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 10px;border-radius:16px;font-weight:600;font-size:14px}
+.menu-grid button svg{width:28px;height:28px}
+.menu-grid .primary{grid-column:span 2;flex-direction:row;font-size:17px;padding:17px}
 @media(min-width:600px){body{padding:24px 0}.app{min-height:calc(100svh - 48px);border:1px solid #303638;border-radius:28px;box-shadow:0 20px 70px #0006}}
 </style>
 </head>
@@ -124,26 +130,41 @@ input::placeholder{color:#7f8983}
       <path d="M22 24 C48 42 48 78 22 96 M98 24 C72 42 72 78 98 96" fill="none" stroke="#28351a" stroke-width="5" stroke-linecap="round"/>
     </svg>
     <h1>Турнир легенд</h1>
-    <button class="primary" id="create">Добавить турнир</button>
+    <div class="menu-grid">
+      <button class="primary" id="create">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Добавить турнир
+      </button>
+      <button class="secondary" id="nav-planned">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        Запланированные
+      </button>
+      <button class="secondary" id="nav-history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        История
+      </button>
+      <button class="secondary" id="nav-players">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Игроки
+      </button>
+      <button class="secondary" id="nav-share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+        Поделиться
+      </button>
+    </div>
   </section>
 
   <section class="screen" id="date">
-    <div class="top"><button class="back" data-back="home" aria-label="Назад">‹</button><span class="step">Шаг 1</span></div>
+    <div class="top"><button class="back" data-back="home">‹</button><span class="step">Шаг 1</span></div>
     <h2>Дата и время</h2>
-    <div class="field">
-      <label class="field-label">Дата</label>
-      <button type="button" class="display-btn" id="dateDisplay"></button>
-    </div>
-    <div class="field">
-      <label class="field-label">Время</label>
-      <button type="button" class="display-btn" id="timeDisplay"></button>
-    </div>
+    <div class="field"><label class="field-label">Дата</label><button type="button" class="display-btn" id="dateDisplay"></button></div>
+    <div class="field"><label class="field-label">Время</label><button type="button" class="display-btn" id="timeDisplay"></button></div>
     <div class="error" id="dateError"></div>
     <div class="actions"><button class="primary" id="dateNext">Далее</button></div>
   </section>
 
   <section class="screen" id="courts">
-    <div class="top"><button class="back" data-back="date" aria-label="Назад">‹</button><span class="step">Шаг 2</span></div>
+    <div class="top"><button class="back" data-back="date">‹</button><span class="step">Шаг 2</span></div>
     <h2>Количество кортов</h2>
     <div class="court-grid" id="courtGrid">
       <button class="choice" data-courts="1">1</button><button class="choice" data-courts="2">2</button>
@@ -153,748 +174,467 @@ input::placeholder{color:#7f8983}
   </section>
 
   <section class="screen" id="count">
-    <div class="top"><button class="back" data-back="courts" aria-label="Назад">‹</button><span class="step">Шаг 3</span></div>
+    <div class="top"><button class="back" data-back="courts">‹</button><span class="step">Шаг 3</span></div>
     <h2>Количество игроков</h2>
-    <div class="wheel-wrap">
-      <div class="wheel-highlight"></div>
-      <div class="wheel" id="playerWheel" aria-label="Количество игроков"></div>
+    <div class="wheel-wrap"><div class="wheel-highlight"></div><div class="wheel" id="playerWheel"></div></div>
+    <div class="wheel-hint">Прокрутите список и выберите количество</div>
+    <div class="actions">
+      <button class="primary" id="countNext">Далее (добавить игроков)</button>
+      <button class="secondary" id="saveAsPlanned">Сохранить без игроков</button>
     </div>
-    <div class="wheel-hint">Прокрутите список и выберите количество игроков</div>
-    <div class="actions"><button class="primary" id="countNext">Далее</button></div>
   </section>
 
   <section class="screen" id="players">
-    <div class="top"><button class="back" id="playersBack" aria-label="Назад">‹</button><span class="step" id="playerStep">Игрок 1</span></div>
+    <div class="top"><button class="back" id="playersBack">‹</button><span class="step" id="playerStep">Игрок 1</span></div>
     <h2 id="playerTitle">Игрок №1</h2>
     <div class="player-fields">
-      <input id="lastName" type="text" placeholder="Фамилия" autocomplete="family-name">
-      <input id="firstName" type="text" placeholder="Имя" autocomplete="given-name">
+      <input id="lastName" type="text" placeholder="Фамилия">
+      <input id="firstName" type="text" placeholder="Имя">
     </div>
     <div class="error" id="playerError"></div>
     <div class="actions"><button class="primary" id="playerNext">Далее</button></div>
   </section>
 
   <section class="screen" id="summary">
-    <div class="top"><button class="back" data-back="players" aria-label="Назад">‹</button><span class="step">Проверка данных</span></div>
+    <div class="top"><button class="back" data-back="players">‹</button><span class="step">Проверка данных</span></div>
     <h2>Данные турнира</h2>
     <div id="summaryContent"></div>
     <div class="actions"><button class="primary" id="buildGrid">Сформировать сетку</button></div>
   </section>
 
   <section class="screen" id="grid">
-    <div class="top"><button class="back" data-back="summary" aria-label="Назад">‹</button><span class="step">Сетка турнира</span></div>
+    <div class="top"><button class="back" data-back="summary">‹</button><span class="step">Сетка турнира</span></div>
     <h2>Сетка турнира</h2>
     <div id="gridContent"></div>
     <div class="actions"><button class="primary" id="finishTournament" disabled>Завершить турнир</button></div>
   </section>
 
   <section class="screen" id="done">
-    <div class="top"><span class="step">Турнир завершен</span></div>
+    <div class="top"><button class="back" id="doneBack">‹</button><span class="step">Результаты</span></div>
     <h2>Турнир завершен</h2>
     <div id="doneContent"></div>
-    <div class="actions">
+    <div class="actions" id="doneActions">
+      <button class="secondary" id="saveTournament">Сохранить турнир</button>
       <button class="secondary" id="checkResults">Проверить результаты</button>
       <button class="primary" id="goHome">На главную</button>
     </div>
   </section>
+
+  <!-- Новые экраны -->
+  <section class="screen" id="planned">
+    <div class="top"><button class="back" data-back="home">‹</button><span class="step">Запланированные</span></div>
+    <h2>Запланированные турниры</h2>
+    <div id="plannedList" style="flex:1; overflow-y:auto;"></div>
+  </section>
+
+  <section class="screen" id="history">
+    <div class="top"><button class="back" data-back="home">‹</button><span class="step">История</span></div>
+    <h2>История турниров</h2>
+    <div id="historyList" style="flex:1; overflow-y:auto;"></div>
+  </section>
+
+  <section class="screen" id="players-list">
+    <div class="top"><button class="back" data-back="home">‹</button><span class="step">Все игроки</span></div>
+    <h2>Рейтинг игроков</h2>
+    <div id="playersList" style="flex:1; overflow-y:auto;"></div>
+  </section>
+
+  <section class="screen" id="share">
+    <div class="top"><button class="back" data-back="home">‹</button><span class="step">Поделиться</span></div>
+    <h2>Выберите турнир</h2>
+    <p class="subtitle" style="margin-bottom:20px">Нажмите на турнир, чтобы скопировать ссылку для друзей</p>
+    <div id="shareList" style="flex:1; overflow-y:auto;"></div>
+  </section>
+
+  <section class="screen" id="join">
+    <h2>Запись на турнир</h2>
+    <div id="joinInfo" style="margin-bottom:20px"></div>
+    <div class="player-fields">
+      <input id="joinLastName" type="text" placeholder="Фамилия">
+      <input id="joinFirstName" type="text" placeholder="Имя">
+    </div>
+    <div class="error" id="joinError"></div>
+    <div class="actions"><button class="primary" id="joinBtn">Записаться</button></div>
+  </section>
 </main>
 
+<!-- Модальные окна -->
 <div class="modal" id="dateModal">
   <div class="modal-sheet">
-    <div class="modal-header">
-      <button type="button" class="modal-btn muted" id="calCancel">Отмена</button>
-      <div class="modal-title">Выбор даты</div>
-      <button type="button" class="modal-btn" id="calDone">Готово</button>
-    </div>
-    <div class="cal-nav">
-      <button type="button" class="cal-nav-btn" id="calPrev">‹</button>
-      <div class="cal-title" id="calTitle"></div>
-      <button type="button" class="cal-nav-btn" id="calNext">›</button>
-    </div>
-    <div class="cal-weekdays">
-      <div class="cal-weekday">Пн</div><div class="cal-weekday">Вт</div>
-      <div class="cal-weekday">Ср</div><div class="cal-weekday">Чт</div>
-      <div class="cal-weekday">Пт</div><div class="cal-weekday">Сб</div>
-      <div class="cal-weekday">Вс</div>
-    </div>
+    <div class="modal-header"><button class="modal-btn muted" id="calCancel">Отмена</button><div class="modal-title">Дата</div><button class="modal-btn" id="calDone">Готово</button></div>
+    <div class="cal-nav"><button class="cal-nav-btn" id="calPrev">‹</button><div class="cal-title" id="calTitle"></div><button class="cal-nav-btn" id="calNext">›</button></div>
+    <div class="cal-weekdays"><div class="cal-weekday">Пн</div><div class="cal-weekday">Вт</div><div class="cal-weekday">Ср</div><div class="cal-weekday">Чт</div><div class="cal-weekday">Пт</div><div class="cal-weekday">Сб</div><div class="cal-weekday">Вс</div></div>
     <div class="cal-days" id="calDays"></div>
   </div>
 </div>
-
 <div class="modal" id="timeModal">
   <div class="modal-sheet">
-    <div class="modal-header">
-      <button type="button" class="modal-btn muted" id="timeCancel">Отмена</button>
-      <div class="modal-title">Выбор времени</div>
-      <button type="button" class="modal-btn" id="timeDone">Готово</button>
-    </div>
-    <div class="time-label">Часы</div>
-    <div class="hour-grid" id="hourGrid"></div>
-    <div class="time-label">Минуты</div>
-    <div class="minute-grid" id="minuteGrid"></div>
+    <div class="modal-header"><button class="modal-btn muted" id="timeCancel">Отмена</button><div class="modal-title">Время</div><button class="modal-btn" id="timeDone">Готово</button></div>
+    <div class="time-label">Часы</div><div class="hour-grid" id="hourGrid"></div><div class="time-label">Минуты</div><div class="minute-grid" id="minuteGrid"></div>
   </div>
 </div>
-
 <div class="modal" id="scoreModal">
   <div class="modal-sheet">
-    <div class="modal-header">
-      <button type="button" class="modal-btn muted" id="scoreCancel">Отмена</button>
-      <div class="modal-title" id="scoreTitle">Счет</div>
-      <button type="button" class="modal-btn" id="scoreSave">Сохранить</button>
-    </div>
-    <div id="scoreContent"></div>
-    <div class="error" id="scoreError"></div>
+    <div class="modal-header"><button class="modal-btn muted" id="scoreCancel">Отмена</button><div class="modal-title" id="scoreTitle">Счет</div><button class="modal-btn" id="scoreSave">Сохранить</button></div>
+    <div id="scoreContent"></div><div class="error" id="scoreError"></div>
   </div>
 </div>
 
 <script>
-/* ============================ API ============================ */
+const DRAFT_VERSION = 4;
+const state = { date:"", time:"", courts:null, count:8, players:[], playerIndex:0, editMode:false, flowReturnToSummary:false, gridRounds:[], scores:[], tournamentId:null };
+const screens = ["home","date","courts","count","players","summary","grid","done","planned","history","players-list","share","join"];
+const show = (id) => screens.forEach(s => document.getElementById(s).classList.toggle("active", s === id));
+
 async function api(path, method = 'GET', body = null) {
   const opts = { method, headers: {} };
-  if (body) {
-    opts.headers['Content-Type'] = 'application/json';
-    opts.body = JSON.stringify(body);
-  }
+  if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
   const res = await fetch(path, opts);
-  const txt = await res.text();
-  let data = null;
+  const txt = await res.text(); let data = null;
   try { data = txt ? JSON.parse(txt) : {}; } catch {}
-  if (!res.ok) {
-    const err = (data && data.error) ? data.error : ('HTTP ' + res.status);
-    throw new Error(err);
-  }
+  if (!res.ok) throw new Error(data && data.error ? data.error : 'HTTP ' + res.status);
   return data;
 }
 
-/* ============================ state ============================ */
-const DRAFT_VERSION = 2;
-const state={
-  date:"",time:"",courts:null,count:8,players:[],playerIndex:0,
-  editMode:false,flowReturnToSummary:false,
-  gridRounds:[],scores:[],tournamentId:null
-};
-const screens=["home","date","courts","count","players","summary","grid","done"];
+// Инициализация при загрузке (проверка на Join)
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const joinId = params.get('join');
+  if (joinId) {
+    initJoin(joinId);
+  } else {
+    show('home');
+  }
+});
 
-function show(id){ screens.forEach(s=>document.getElementById(s).classList.toggle("active",s===id)); }
-
-function save(){
-  try{ localStorage.setItem("legendTournamentDraft", JSON.stringify({version:DRAFT_VERSION, ...state})); }catch(e){}
-}
-function load(){
-  try{
-    const raw=localStorage.getItem("legendTournamentDraft");
-    if(!raw)return;
-    const x=JSON.parse(raw);
-    if(!x || x.version!==DRAFT_VERSION){
-      localStorage.removeItem("legendTournamentDraft");
-      return;
+async function initJoin(id) {
+  try {
+    const data = await api(`/api/tournaments/${id}`);
+    const info = document.getElementById('joinInfo');
+    if (data.tournament.status !== 'planned') {
+      info.innerHTML = '<div class="error">Этот турнир уже начался или завершен. Запись закрыта.</div>';
+      document.getElementById('joinBtn').style.display = 'none';
+    } else {
+      info.innerHTML = `<div class="summary-section"><div class="summary-label">Дата и время</div><div class="summary-value">${fmtDate(data.tournament.date)} в ${data.tournament.time}</div><div class="summary-label" style="margin-top:8px">Участники</div><div class="summary-value">${data.players.length} / ${data.tournament.players_count}</div></div>`;
     }
-    Object.assign(state,x);
-    state.flowReturnToSummary=false;
-    state.editMode=false;
-    if(!Array.isArray(state.gridRounds))state.gridRounds=[];
-    if(!Array.isArray(state.scores))state.scores=[];
-    if(!state.tournamentId)state.tournamentId=null;
-  }catch(e){}
+    show('join');
+    document.getElementById('joinBtn').onclick = async () => {
+      const last = document.getElementById('joinLastName').value.trim();
+      const first = document.getElementById('joinFirstName').value.trim();
+      if (!last || !first) { document.getElementById('joinError').textContent = 'Заполните данные'; return; }
+      try {
+        await api(`/api/tournaments/${id}/join`, 'POST', { first_name: first, last_name: last });
+        alert('Вы успешно записаны!');
+        window.location.href = '/';
+      } catch(e) { document.getElementById('joinError').textContent = e.message; }
+    };
+  } catch(e) {
+    alert('Ошибка: Турнир не найден'); window.location.href = '/';
+  }
 }
-load();
-
-/* ============================ дата / время ============================ */
-const dateDisplay=document.getElementById("dateDisplay");
-const timeDisplay=document.getElementById("timeDisplay");
 
 function fmtDate(s){ if(!s)return ""; const [y,m,d]=s.split("-"); return `${d}.${m}.${y}`; }
+function save(){ try{ localStorage.setItem("legendTournamentDraft",JSON.stringify({version:DRAFT_VERSION, ...state})); }catch(e){} }
+function load(){ try{ const x=JSON.parse(localStorage.getItem("legendTournamentDraft")); if(x&&x.version===DRAFT_VERSION){ Object.assign(state,x); state.flowReturnToSummary=false; state.editMode=false; if(!Array.isArray(state.gridRounds))state.gridRounds=[]; if(!Array.isArray(state.scores))state.scores=[]; } }catch(e){} }
+load();
 
-function updateDateDisplay(){
-  dateDisplay.innerHTML = state.date
-    ? `<span>${fmtDate(state.date)}</span><span class="chev">›</span>`
-    : `<span class="placeholder">Выберите дату</span><span class="chev">›</span>`;
+// Главное меню
+document.getElementById("nav-planned").onclick = () => { loadPlanned(); show("planned"); };
+document.getElementById("nav-history").onclick = () => { loadHistory(); show("history"); };
+document.getElementById("nav-players").onclick = () => { loadPlayers(); show("players-list"); };
+document.getElementById("nav-share").onclick = () => { loadShareList(); show("share"); };
+
+async function loadPlanned() {
+  const list = await api('/api/tournaments?status=planned');
+  const root = document.getElementById('plannedList'); root.innerHTML = '';
+  if (!list.length) { root.innerHTML = '<div class="empty">Нет запланированных турниров</div>'; return; }
+  list.forEach(t => {
+    const el = document.createElement('div'); el.className = 'summary-section';
+    el.innerHTML = `<div class="summary-head"><div><div class="summary-label">${fmtDate(t.date)} в ${t.time}</div><div class="summary-value">${t.players_count} игроков, ${t.courts} корт(а)</div></div><button class="edit" style="width:auto;padding:0 12px;font-size:14px">Открыть</button></div>`;
+    el.querySelector('button').onclick = () => loadTournamentToEdit(t.id);
+    root.appendChild(el);
+  });
 }
-function updateTimeDisplay(){
-  timeDisplay.innerHTML = state.time
-    ? `<span>${state.time}</span><span class="chev">›</span>`
-    : `<span class="placeholder">Выберите время</span><span class="chev">›</span>`;
+
+async function loadTournamentToEdit(id) {
+  const data = await api(`/api/tournaments/${id}`);
+  state.tournamentId = id; state.date = data.tournament.date; state.time = data.tournament.time; state.courts = data.tournament.courts; state.count = data.tournament.players_count;
+  
+  state.players = data.players.map(p => ({ id: p.id, first: p.first_name, last: p.last_name }));
+  while (state.players.length < state.count) state.players.push({ first: '', last: '' });
+  
+  state.playerIndex = state.players.findIndex(p => !p.first || !p.last);
+  if (state.playerIndex === -1) { renderSummary(); show('summary'); }
+  else { showPlayer(state.playerIndex); }
 }
+
+async function loadHistory() {
+  const list = await api('/api/tournaments?status=finished');
+  const root = document.getElementById('historyList'); root.innerHTML = '';
+  if (!list.length) { root.innerHTML = '<div class="empty">Нет прошедших турниров</div>'; return; }
+  list.forEach(t => {
+    const el = document.createElement('div'); el.className = 'summary-section';
+    el.innerHTML = `<div class="summary-head"><div><div class="summary-label">${fmtDate(t.date)}</div><div class="summary-value" style="font-size:14px;margin-top:4px">${t.players_total} уч. • Победитель: <span style="color:var(--accent)">${t.winner_name || 'Нет'}</span></div></div><button class="edit" style="width:auto;padding:0 12px;font-size:14px">Итоги</button></div>`;
+    el.querySelector('button').onclick = () => viewHistory(t.id);
+    root.appendChild(el);
+  });
+}
+
+async function viewHistory(id) {
+  const data = await api(`/api/tournaments/${id}`);
+  renderDoneFromDB(data);
+  document.getElementById('checkResults').style.display = 'none';
+  document.getElementById('saveTournament').style.display = 'none';
+  document.getElementById('doneBack').onclick = () => show('history');
+  show('done');
+}
+
+async function loadPlayers() {
+  const list = await api('/api/players/stats');
+  const root = document.getElementById('playersList'); root.innerHTML = '';
+  if (!list.length) { root.innerHTML = '<div class="empty">Нет игроков</div>'; return; }
+  const head = document.createElement("div"); head.className = "standings-head"; head.style.gridTemplateColumns = "1fr 70px 60px";
+  head.innerHTML = `<div>Игрок</div><div style="text-align:center">Турниры</div><div style="text-align:center">Очки</div>`; root.append(head);
+  list.forEach((p, rank) => {
+    const row = document.createElement("div"); row.className = "standing-row"; row.style.gridTemplateColumns = "1fr 70px 60px";
+    row.innerHTML = `<div class="standing-name"><span class="rank">${rank+1}.</span>${p.last_name} ${p.first_name}</div><div class="standing-stat">${p.tournaments_played || 0}</div><div class="standing-points">${p.total_points || 0}</div>`;
+    root.appendChild(row);
+  });
+}
+
+async function loadShareList() {
+  const list = await api('/api/tournaments?status=planned');
+  const root = document.getElementById('shareList'); root.innerHTML = '';
+  if (!list.length) { root.innerHTML = '<div class="empty">Нет запланированных турниров</div>'; return; }
+  list.forEach(t => {
+    const el = document.createElement('div'); el.className = 'summary-section';
+    el.innerHTML = `<div class="summary-head"><div><div class="summary-label">${fmtDate(t.date)}</div><div class="summary-value">${t.courts} корт(а)</div></div><button class="edit" style="width:auto;padding:0 12px;font-size:14px">Ссылка</button></div>`;
+    el.querySelector('button').onclick = () => {
+      const url = window.location.origin + window.location.pathname + '?join=' + t.id;
+      navigator.clipboard.writeText(url);
+      alert('Ссылка скопирована: ' + url);
+    };
+    root.appendChild(el);
+  });
+}
+
+// Создание и редактирование
+const dateDisplay = document.getElementById("dateDisplay"), timeDisplay = document.getElementById("timeDisplay");
+function updateDateDisplay(){ dateDisplay.innerHTML = state.date ? `<span>${fmtDate(state.date)}</span><span class="chev">›</span>` : `<span class="placeholder">Выберите дату</span><span class="chev">›</span>`; }
+function updateTimeDisplay(){ timeDisplay.innerHTML = state.time ? `<span>${state.time}</span><span class="chev">›</span>` : `<span class="placeholder">Выберите время</span><span class="chev">›</span>`; }
 function syncInputs(){ updateDateDisplay(); updateTimeDisplay(); }
 
-/* ---- календарь ---- */
-const dateModal=document.getElementById("dateModal");
-const monthNames=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
-const calState={year:new Date().getFullYear(),month:new Date().getMonth(),selected:null};
+document.getElementById("create").onclick = () => { state.editMode=false; state.flowReturnToSummary=false; state.tournamentId=null; state.players=[]; state.gridRounds=[]; state.scores=[]; save(); show("date"); syncInputs(); };
+document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back));
+document.getElementById("dateNext").onclick = () => { if(!state.date||!state.time) return; save(); show("courts"); };
+document.querySelectorAll("[data-courts]").forEach(b => b.onclick = () => { state.courts=Number(b.dataset.courts); document.querySelectorAll("[data-courts]").forEach(x=>x.classList.toggle("selected",x===b)); save(); });
+document.getElementById("courtsNext").onclick = () => show("count");
 
-function renderCalendar(){
-  const title=document.getElementById("calTitle");
-  const days=document.getElementById("calDays");
-  title.textContent=`${monthNames[calState.month]} ${calState.year}`;
-  days.innerHTML="";
-  const first=new Date(calState.year,calState.month,1);
-  const startDay=(first.getDay()+6)%7;
-  const totalDays=new Date(calState.year,calState.month+1,0).getDate();
-  const today=new Date();
-  for(let i=0;i<startDay;i++){
-    const el=document.createElement("button");
-    el.type="button"; el.className="cal-day empty"; days.appendChild(el);
-  }
-  for(let d=1;d<=totalDays;d++){
-    const el=document.createElement("button");
-    el.type="button"; el.className="cal-day"; el.textContent=d;
-    const isSel=calState.selected&&calState.selected.y===calState.year&&calState.selected.m===calState.month&&calState.selected.d===d;
-    const isToday=today.getFullYear()===calState.year&&today.getMonth()===calState.month&&today.getDate()===d;
-    if(isSel)el.classList.add("selected");
-    if(isToday)el.classList.add("today");
-    el.addEventListener("click",()=>{ calState.selected={y:calState.year,m:calState.month,d}; renderCalendar(); });
-    days.appendChild(el);
-  }
-}
-function openDateModal(){
-  if(state.date){
-    const p=state.date.split("-").map(Number);
-    calState.year=p[0]; calState.month=p[1]-1;
-    calState.selected={y:p[0],m:p[1]-1,d:p[2]};
-  }else{
-    const t=new Date();
-    calState.year=t.getFullYear(); calState.month=t.getMonth(); calState.selected=null;
-  }
-  renderCalendar(); dateModal.classList.add("active");
-}
-dateDisplay.addEventListener("click",openDateModal);
-document.getElementById("calPrev").addEventListener("click",()=>{ calState.month--; if(calState.month<0){calState.month=11;calState.year--;} renderCalendar(); });
-document.getElementById("calNext").addEventListener("click",()=>{ calState.month++; if(calState.month>11){calState.month=0;calState.year++;} renderCalendar(); });
-document.getElementById("calCancel").addEventListener("click",()=>dateModal.classList.remove("active"));
-document.getElementById("calDone").addEventListener("click",()=>{
-  if(calState.selected){
-    const y=calState.selected.y;
-    const m=String(calState.selected.m+1).padStart(2,"0");
-    const d=String(calState.selected.d).padStart(2,"0");
-    state.date=`${y}-${m}-${d}`; save(); updateDateDisplay();
-  }
-  dateModal.classList.remove("active");
-});
-
-/* ---- время ---- */
-const timeModal=document.getElementById("timeModal");
-const hourGrid=document.getElementById("hourGrid");
-const minuteGrid=document.getElementById("minuteGrid");
-const timeState={hour:null,minute:null};
-
-function renderTime(){
-  hourGrid.innerHTML=""; minuteGrid.innerHTML="";
-  for(let h=0;h<24;h++){
-    const el=document.createElement("button");
-    el.type="button"; el.className="hour-btn"+(timeState.hour===h?" selected":""); el.textContent=String(h).padStart(2,"0");
-    el.addEventListener("click",()=>{ timeState.hour=h; renderTime(); });
-    hourGrid.appendChild(el);
-  }
-  for(const m of ["00","30"]){
-    const el=document.createElement("button");
-    el.type="button"; el.className="minute-btn"+(timeState.minute===m?" selected":""); el.textContent=":"+m;
-    el.addEventListener("click",()=>{ timeState.minute=m; renderTime(); });
-    minuteGrid.appendChild(el);
-  }
-}
-function openTimeModal(){
-  if(state.time){
-    const [h,m]=state.time.split(":");
-    timeState.hour=Number(h); timeState.minute=m;
-  }else{ timeState.hour=null; timeState.minute=null; }
-  renderTime(); timeModal.classList.add("active");
-}
-timeDisplay.addEventListener("click",openTimeModal);
-document.getElementById("timeCancel").addEventListener("click",()=>timeModal.classList.remove("active"));
-document.getElementById("timeDone").addEventListener("click",()=>{
-  if(timeState.hour!==null && timeState.minute!==null){
-    state.time=`${String(timeState.hour).padStart(2,"0")}:${timeState.minute}`; save(); updateTimeDisplay();
-  }
-  timeModal.classList.remove("active");
-});
-
-/* ============================ навигация ============================ */
-document.getElementById("create").addEventListener("click",()=>{
-  state.editMode=false; state.flowReturnToSummary=false;
-  show("date"); syncInputs();
-});
-document.querySelectorAll("[data-back]").forEach(b=>{
-  b.addEventListener("click",()=>{
-    if(state.flowReturnToSummary){
-      state.flowReturnToSummary=false; renderSummary(); show("summary"); return;
-    }
-    show(b.dataset.back);
-  });
-});
-document.getElementById("dateNext").addEventListener("click",()=>{
-  if(!state.date||!state.time){ document.getElementById("dateError").textContent="Укажите дату и время."; return; }
-  document.getElementById("dateError").textContent=""; save();
-  if(state.flowReturnToSummary){ state.flowReturnToSummary=false; renderSummary(); show("summary"); return; }
-  show("courts");
-});
-
-document.querySelectorAll("[data-courts]").forEach(b=>{
-  b.addEventListener("click",()=>{
-    state.courts=Number(b.dataset.courts);
-    document.querySelectorAll("[data-courts]").forEach(x=>x.classList.toggle("selected",x===b));
-    save();
-  });
-});
-document.getElementById("courtsNext").addEventListener("click",()=>{
-  if(!state.courts)return;
-  if(state.flowReturnToSummary){ state.flowReturnToSummary=false; renderSummary(); show("summary"); return; }
-  show("count");
-});
-
-/* ---- wheel кол-ва игроков ---- */
-const wheel=document.getElementById("playerWheel");
-const counts=[4,6,8,10,12,14,16];
-counts.forEach(n=>{
-  const el=document.createElement("div");
-  el.className="wheel-item"; el.textContent=n; el.dataset.value=n; wheel.appendChild(el);
-});
+const wheel = document.getElementById("playerWheel"), counts = [4,6,8,10,12,14,16];
+counts.forEach(n => { const el=document.createElement("div"); el.className="wheel-item"; el.textContent=n; el.dataset.value=n; wheel.appendChild(el); });
 function markCount(n){ wheel.querySelectorAll(".wheel-item").forEach(el=>el.classList.toggle("selected",Number(el.dataset.value)===n)); }
-function selectCount(n,scroll=true){
-  if(!counts.includes(n))n=8;
-  state.count=n; markCount(n);
-  if(scroll){ const i=counts.indexOf(n); requestAnimationFrame(()=>{ wheel.scrollTop=i*64; }); }
-  save();
-}
-wheel.addEventListener("scroll",()=>{
-  const i=Math.max(0,Math.min(counts.length-1,Math.round(wheel.scrollTop/64)));
-  const n=counts[i];
-  if(n!==state.count){ state.count=n; markCount(n); save(); }
-},{passive:true});
-wheel.addEventListener("click",e=>{ const it=e.target.closest(".wheel-item"); if(it)selectCount(Number(it.dataset.value)); });
+function selectCount(n,scroll=true){ if(!counts.includes(n))n=8; state.count=n; markCount(n); if(scroll){ const i=counts.indexOf(n); requestAnimationFrame(()=>wheel.scrollTop=i*64); } save(); }
+wheel.addEventListener("scroll",()=>{ const i=Math.max(0,Math.min(counts.length-1,Math.round(wheel.scrollTop/64))); const n=counts[i]; if(n!==state.count){ state.count=n; markCount(n); save(); } },{passive:true});
+selectCount(state.count);
 
-document.getElementById("countNext").addEventListener("click",()=>{
-  state.players=Array.from({length:state.count},(_,i)=>state.players[i]||{first:"",last:""});
-  save();
-  if(state.flowReturnToSummary){
-    state.flowReturnToSummary=false;
-    const emptyIdx=state.players.findIndex(p=>!p.first||!p.last);
-    if(emptyIdx>=0){ state.editMode=true; showPlayer(emptyIdx); return; }
-    renderSummary(); show("summary"); return;
-  }
-  state.playerIndex=0; state.editMode=false; showPlayer(0);
-});
+document.getElementById("countNext").onclick = () => {
+  state.players = Array.from({length: state.count}, (_,i) => state.players[i] || {first:"",last:""});
+  save(); state.playerIndex = 0; state.editMode = false; showPlayer(0);
+};
 
-/* ============================ ввод игроков ============================ */
-function showPlayer(i){
-  state.playerIndex=i;
-  const p=state.players[i]||{first:"",last:""};
-  document.getElementById("playerTitle").textContent=`Игрок №${i+1}`;
-  document.getElementById("playerStep").textContent=`Игрок ${i+1} из ${state.count}`;
-  document.getElementById("lastName").value=p.last||"";
-  document.getElementById("firstName").value=p.first||"";
-  document.getElementById("playerError").textContent="";
-  document.getElementById("playerNext").textContent=state.editMode?"Сохранить":(i===state.count-1?"Готово":"Далее");
+document.getElementById("saveAsPlanned").onclick = async () => {
+  if(!state.date||!state.time||!state.courts) { alert("Заполните все данные"); return; }
+  const btn = document.getElementById("saveAsPlanned"); btn.disabled = true; btn.textContent = "Сохранение...";
+  try {
+    await api('/api/tournaments', 'POST', { date: state.date, time: state.time, courts: state.courts, players_count: state.count });
+    alert("Турнир сохранен в запланированные!");
+    location.reload();
+  } catch(e) { alert("Ошибка: " + e.message); btn.disabled = false; btn.textContent = "Сохранить без игроков"; }
+};
+
+function showPlayer(i) {
+  state.playerIndex=i; const p=state.players[i]||{first:"",last:""};
+  document.getElementById("playerTitle").textContent=`Игрок №${i+1}`; document.getElementById("playerStep").textContent=`Игрок ${i+1} из ${state.count}`;
+  document.getElementById("lastName").value=p.last; document.getElementById("firstName").value=p.first;
+  document.getElementById("playerError").textContent=""; document.getElementById("playerNext").textContent = (i===state.count-1) ? "Готово" : "Далее";
   show("players");
 }
+document.getElementById("playersBack").onclick = () => { if(state.playerIndex>0) showPlayer(state.playerIndex-1); else show("count"); };
+document.getElementById("playerNext").onclick = async () => {
+  const last=document.getElementById("lastName").value.trim(), first=document.getElementById("firstName").value.trim();
+  if(!last||!first) { document.getElementById("playerError").textContent="Заполните поля"; return; }
+  try { const p = await api('/api/players','POST',{first_name:first,last_name:last}); state.players[state.playerIndex]={first,last,id:p.id}; save(); } catch(e) { document.getElementById("playerError").textContent=e.message; return; }
+  if(state.playerIndex<state.count-1) showPlayer(state.playerIndex+1);
+  else { renderSummary(); show("summary"); }
+};
 
-document.getElementById("playersBack").addEventListener("click",()=>{
-  if(state.editMode){ state.editMode=false; renderSummary(); show("summary"); return; }
-  if(state.playerIndex>0)showPlayer(state.playerIndex-1); else show("count");
-});
-
-document.getElementById("playerNext").addEventListener("click",async()=>{
-  const last=document.getElementById("lastName").value.trim();
-  const first=document.getElementById("firstName").value.trim();
-  if(!last||!first){
-    document.getElementById("playerError").textContent="Заполните фамилию и имя."; return;
-  }
-
-  // сохраняем в БД (upsert по имени+фамилии)
-  try{
-    const player = await api('/api/players','POST',{first_name:first,last_name:last});
-    state.players[state.playerIndex]={first,last,id:player.id};
-  }catch(e){
-    document.getElementById("playerError").textContent="Не удалось сохранить игрока: "+e.message;
-    return;
-  }
-  save();
-
-  if(state.editMode){
-    state.editMode=false;
-    const emptyIdx=state.players.findIndex((p,i)=>i<state.count&&(!p.first||!p.last||!p.id));
-    if(emptyIdx>=0){ state.editMode=true; showPlayer(emptyIdx); return; }
-    renderSummary(); show("summary"); return;
-  }
-  if(state.playerIndex<state.count-1)showPlayer(state.playerIndex+1);
-  else{ renderSummary(); show("summary"); }
-});
-
-/* ============================ сводка ============================ */
-function section(label,value,onEdit){
-  const el=document.createElement("div");
-  el.className="summary-section";
-  const head=document.createElement("div"); head.className="summary-head";
-  const left=document.createElement("div");
-  const lab=document.createElement("div"); lab.className="summary-label"; lab.textContent=label;
-  const val=document.createElement("div"); val.className="summary-value"; val.textContent=value;
-  left.append(lab,val);
-  const btn=document.createElement("button");
-  btn.className="edit"; btn.type="button"; btn.textContent="✎";
-  btn.setAttribute("aria-label",`Редактировать: ${label}`);
-  btn.addEventListener("click",onEdit);
-  head.append(left,btn); el.append(head);
-  return el;
-}
-
-function renderSummary(){
-  const root=document.getElementById("summaryContent");
-  root.innerHTML="";
-  root.append(
-    section("Дата",fmtDate(state.date),()=>{ state.flowReturnToSummary=true; syncInputs(); show("date"); }),
-    section("Время",state.time,()=>{ state.flowReturnToSummary=true; syncInputs(); show("date"); }),
-    section("Количество кортов",String(state.courts),()=>{
-      state.flowReturnToSummary=true;
-      document.querySelectorAll("[data-courts]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.courts)===state.courts));
-      show("courts");
-    }),
-    section("Количество игроков",String(state.count),()=>{
-      state.flowReturnToSummary=true; show("count"); selectCount(state.count);
-    })
-  );
-  const list=document.createElement("div"); list.className="summary-section";
-  const title=document.createElement("div"); title.className="summary-label"; title.textContent="Список игроков";
-  list.append(title);
+function renderSummary() {
+  const root=document.getElementById("summaryContent"); root.innerHTML="";
+  const mkSection = (l,v) => { const el=document.createElement("div"); el.className="summary-section"; el.innerHTML=`<div class="summary-label">${l}</div><div class="summary-value">${v}</div>`; return el; };
+  root.append(mkSection("Дата", fmtDate(state.date)), mkSection("Время", state.time), mkSection("Кортов", state.courts), mkSection("Игроков", state.count));
+  const list=document.createElement("div"); list.className="summary-section"; list.innerHTML=`<div class="summary-label">Список игроков</div>`;
   const rows=document.createElement("div"); rows.className="players-list";
-  state.players.slice(0,state.count).forEach((p,i)=>{
-    const row=document.createElement("div"); row.className="player-row";
-    const name=document.createElement("div"); name.className="player-name";
-    const displayName=(p.last||p.first)?`${p.last} ${p.first}`.trim():"Не заполнено";
-    name.textContent=`${i+1}. ${displayName}`;
-    const btn=document.createElement("button");
-    btn.className="edit"; btn.type="button"; btn.textContent="✎";
-    btn.setAttribute("aria-label",`Редактировать игрока №${i+1}`);
-    btn.addEventListener("click",()=>{ state.editMode=true; showPlayer(i); });
-    row.append(name,btn); rows.append(row);
-  });
-  list.append(rows); root.append(list);
-  save();
+  state.players.slice(0,state.count).forEach((p,i)=>{ const r=document.createElement("div"); r.className="player-row"; r.innerHTML=`<div class="player-name">${i+1}. ${p.last} ${p.first}</div>`; rows.append(r); });
+  list.append(rows); root.append(list); save();
 }
 
-/* ============================ генерация сетки ============================ */
+// Сетка (buildRounds)
 function buildRounds(){
-  const n=state.count;
-  const rounds=[];
-  if(n<2)return rounds;
-
-  const allMatches=[];
-  const idx=Array.from({length:n},(_,i)=>i);
-  const half=n/2;
-
+  const n=state.count; const rounds=[]; if(n<2)return rounds;
+  const allMatches=[]; const idx=Array.from({length:n},(_,i)=>i); const half=n/2;
   for(let r=0;r<n-1;r++){
-    for(let i=0;i<half;i++){
-      const aIdx=idx[i];
-      const bIdx=idx[n-1-i];
-      allMatches.push({ aIdx, bIdx });
-    }
-    const fixed=idx[0]; const rest=idx.slice(1);
-    rest.unshift(rest.pop());
-    idx.length=0; idx.push(fixed,...rest);
+    for(let i=0;i<half;i++) allMatches.push({ aIdx:idx[i], bIdx:idx[n-1-i] });
+    const fixed=idx[0]; const rest=idx.slice(1); rest.unshift(rest.pop()); idx.length=0; idx.push(fixed,...rest);
   }
-
-  let currentRoundMatches=[];
-  let currentRoundPlayers=new Set();
-  let courtNumber=1;
-
-  for(const match of allMatches){
-    if(courtNumber<=state.courts && !currentRoundPlayers.has(match.aIdx) && !currentRoundPlayers.has(match.bIdx)){
-      currentRoundMatches.push({
-        court:courtNumber,
-        aIdx:match.aIdx,
-        bIdx:match.bIdx,
-        a:{last:state.players[match.aIdx].last,first:state.players[match.aIdx].first},
-        b:{last:state.players[match.bIdx].last,first:state.players[match.bIdx].first}
-      });
-      currentRoundPlayers.add(match.aIdx);
-      currentRoundPlayers.add(match.bIdx);
-      courtNumber++;
-    }else{
-      rounds.push(currentRoundMatches);
-      currentRoundMatches=[{
-        court:1,
-        aIdx:match.aIdx,
-        bIdx:match.bIdx,
-        a:{last:state.players[match.aIdx].last,first:state.players[match.aIdx].first},
-        b:{last:state.players[match.bIdx].last,first:state.players[match.bIdx].first}
-      }];
-      currentRoundPlayers=new Set([match.aIdx,match.bIdx]);
-      courtNumber=2;
-    }
+  let curr=[], currP=new Set(), court=1;
+  for(const m of allMatches){
+    if(court<=state.courts && !currP.has(m.aIdx) && !currP.has(m.bIdx)){
+      curr.push({ court, aIdx:m.aIdx, bIdx:m.bIdx, a:state.players[m.aIdx], b:state.players[m.bIdx] });
+      currP.add(m.aIdx); currP.add(m.bIdx); court++;
+    }else{ rounds.push(curr); curr=[{ court:1, aIdx:m.aIdx, bIdx:m.bIdx, a:state.players[m.aIdx], b:state.players[m.bIdx] }]; currP=new Set([m.aIdx,m.bIdx]); court=2; }
   }
-
-  if(currentRoundMatches.length>0){
-    rounds.push(currentRoundMatches);
-  }
-  return rounds;
+  if(curr.length) rounds.push(curr); return rounds;
 }
 
-function renderGrid(){
-  const root=document.getElementById("gridContent");
-  root.innerHTML="";
+document.getElementById("buildGrid").onclick = async () => {
+  const players = state.players.slice(0, state.count);
+  if(players.some(p => !p.first || !p.last || !p.id)) { alert("Заполните всех игроков"); return; }
+  const rounds = buildRounds();
+  try {
+    if(state.tournamentId) await api('/api/tournaments/'+state.tournamentId, 'DELETE');
+    const payload = { date: state.date, time: state.time, courts: state.courts, players, rounds: rounds.map((r, i) => ({ roundNumber: i+1, matches: r.map(m => ({ court: m.court, player1Id: players[m.aIdx].id, player2Id: players[m.bIdx].id })) })) };
+    const res = await api('/api/tournaments', 'POST', payload);
+    state.tournamentId = res.id;
+  } catch(e) { alert("Ошибка создания: " + e.message); return; }
+  state.gridRounds=rounds; state.scores=rounds.map(r=>r.map(()=>({a:null,b:null})));
+  save(); renderGrid(); show("grid");
+};
+
+function renderGrid() {
+  const root=document.getElementById("gridContent"); root.innerHTML="";
   state.gridRounds.forEach((matches,rIdx)=>{
     const card=document.createElement("div"); card.className="round-card";
     const head=document.createElement("div"); head.className="round-head";
     const title=document.createElement("div"); title.className="round-title"; title.textContent=`Раунд №${rIdx+1}`;
-    const roundScores=state.scores[rIdx];
-    const filled=roundScores && roundScores.every(s=>s&&s.a!==null&&s.b!==null);
-    const openBtn=document.createElement("button");
-    openBtn.type="button";
-    openBtn.className="score-open-btn"+(filled?" filled":"");
-    openBtn.textContent=filled?"Изменить счет":"Выставить счет";
-    openBtn.addEventListener("click",()=>openScoreModal(rIdx));
-    head.append(title,openBtn); card.append(head);
+    const filled = state.scores[rIdx] && state.scores[rIdx].every(s=>s.a!==null && s.b!==null);
+    const btn=document.createElement("button"); btn.className="score-open-btn"+(filled?" filled":""); btn.textContent=filled?"Изменить счет":"Ввести счет";
+    btn.onclick=()=>openScoreModal(rIdx); head.append(title,btn); card.append(head);
     matches.forEach((m,mIdx)=>{
       const row=document.createElement("div"); row.className="match-row";
       const court=document.createElement("div"); court.className="match-court"; court.textContent=`Корт №${m.court}`;
       const pair=document.createElement("div"); pair.className="match-pair";
       pair.innerHTML=`${m.a.last} ${m.a.first}<span class="match-vs">VS</span>${m.b.last} ${m.b.first}`;
-      const s=roundScores&&roundScores[mIdx];
-      if(s&&s.a!==null&&s.b!==null){
-        const scoreEl=document.createElement("span"); scoreEl.className="match-score"; scoreEl.textContent=` ${s.a}:${s.b}`;
-        pair.append(scoreEl);
-      }
+      const s = state.scores[rIdx] && state.scores[rIdx][mIdx];
+      if(s && s.a!==null && s.b!==null){ const sc=document.createElement("span"); sc.className="match-score"; sc.textContent=` ${s.a}:${s.b}`; pair.append(sc); }
       row.append(court,pair); card.append(row);
     });
     root.append(card);
   });
-  updateFinishButton();
+  document.getElementById("finishTournament").disabled = !allScoresFilled();
 }
 
-document.getElementById("buildGrid").addEventListener("click",async()=>{
-  const players=state.players.slice(0,state.count);
-  if(!state.date||!state.time||!state.courts||players.length<state.count||players.some(p=>!p.first||!p.last||!p.id)){
-    alert("Заполните все данные турнира."); return;
-  }
-
-  const hasScores = Array.isArray(state.scores) && state.scores.some(r=>Array.isArray(r)&&r.some(m=>m&&(m.a!==null||m.b!==null)));
-  if(state.tournamentId && hasScores){
-    if(!confirm("В турнире уже введены счета. Пересоздать сетку? Все счета будут потеряны.")) return;
-  }
-
-  const rounds=buildRounds();
-  const roundsPayload=rounds.map((round,rIdx)=>({
-    roundNumber:rIdx+1,
-    matches:round.map(m=>({ court:m.court, player1Id:players[m.aIdx].id, player2Id:players[m.bIdx].id }))
-  }));
-
-  try{
-    if(state.tournamentId){
-      await api('/api/tournaments/'+state.tournamentId,'DELETE');
-      state.tournamentId=null;
-    }
-    const created=await api('/api/tournaments','POST',{
-      date:state.date, time:state.time, courts:state.courts,
-      players:players.map(p=>({id:p.id, first_name:p.first, last_name:p.last})),
-      rounds:roundsPayload
-    });
-    state.tournamentId=created.id;
-  }catch(e){
-    alert("Не удалось создать турнир в БД: "+e.message); return;
-  }
-
-  state.gridRounds=rounds;
-  state.scores=rounds.map(r=>r.map(()=>({a:null,b:null})));
-  save(); renderGrid(); show("grid");
-});
-
-/* ============================ ввод счета ============================ */
-const scoreModal=document.getElementById("scoreModal");
-let tempScores=[];
-let currentRoundIdx=-1;
-
-function openScoreModal(roundIdx){
-  currentRoundIdx=roundIdx;
-  const round=state.gridRounds[roundIdx];
-  tempScores=round.map((m,i)=>{
-    const s=state.scores[roundIdx]&&state.scores[roundIdx][i];
-    return s?{a:s.a,b:s.b}:{a:null,b:null};
-  });
-  document.getElementById("scoreTitle").textContent=`Раунд №${roundIdx+1}`;
-  document.getElementById("scoreError").textContent="";
-  renderScoreContent();
-  scoreModal.classList.add("active");
+const scoreModal=document.getElementById("scoreModal"); let tempScores=[], currentRoundIdx=-1;
+function openScoreModal(rIdx){
+  currentRoundIdx=rIdx; const round=state.gridRounds[rIdx];
+  tempScores=round.map((m,i)=>{ const s=state.scores[rIdx]&&state.scores[rIdx][i]; return s?{a:s.a,b:s.b}:{a:null,b:null}; });
+  document.getElementById("scoreTitle").textContent=`Раунд №${rIdx+1}`; document.getElementById("scoreError").textContent=""; renderScoreContent(); scoreModal.classList.add("active");
 }
-
 function renderScoreContent(){
-  const root=document.getElementById("scoreContent");
-  root.innerHTML="";
-  const round=state.gridRounds[currentRoundIdx];
-  round.forEach((m,mIdx)=>{
+  const root=document.getElementById("scoreContent"); root.innerHTML="";
+  state.gridRounds[currentRoundIdx].forEach((m,mIdx)=>{
     const block=document.createElement("div"); block.className="score-match";
-    const head=document.createElement("div"); head.className="score-match-head"; head.textContent=`Корт №${m.court}`;
-    block.append(head);
-    block.append(buildScorePlayer(m.a,mIdx,"a"));
-    block.append(buildScorePlayer(m.b,mIdx,"b"));
-    root.append(block);
+    block.innerHTML=`<div class="score-match-head">Корт №${m.court}</div>`;
+    const mkPl=(pl,key)=>{ const w=document.createElement("div"); w.className="score-player"; w.innerHTML=`<div class="score-player-name">${pl.last} ${pl.first}</div>`;
+      const bts=document.createElement("div"); bts.className="score-buttons";
+      for(let v=1;v<=15;v++){ const b=document.createElement("button"); b.className="score-btn"+(tempScores[mIdx][key]===v?" selected":""); b.textContent=v; b.onclick=()=>{ tempScores[mIdx][key]=v; bts.querySelectorAll(".score-btn").forEach(x=>x.classList.remove("selected")); b.classList.add("selected"); }; bts.append(b); }
+      w.append(bts); return w; };
+    block.append(mkPl(m.a,"a"), mkPl(m.b,"b")); root.append(block);
   });
 }
-function buildScorePlayer(player,mIdx,key){
-  const wrap=document.createElement("div"); wrap.className="score-player";
-  const name=document.createElement("div"); name.className="score-player-name"; name.textContent=`${player.last} ${player.first}`;
-  wrap.append(name);
-  const buttons=document.createElement("div"); buttons.className="score-buttons";
-  for(let v=1;v<=15;v++){
-    const btn=document.createElement("button");
-    btn.type="button"; btn.className="score-btn"+(tempScores[mIdx][key]===v?" selected":""); btn.textContent=v;
-    btn.addEventListener("click",()=>{
-      tempScores[mIdx][key]=v;
-      buttons.querySelectorAll(".score-btn").forEach(b=>b.classList.remove("selected"));
-      btn.classList.add("selected");
-    });
-    buttons.appendChild(btn);
-  }
-  wrap.append(buttons);
-  return wrap;
-}
+document.getElementById("scoreCancel").onclick=()=>scoreModal.classList.remove("active");
+document.getElementById("scoreSave").onclick=async()=>{
+  if(!tempScores.every(s=>s.a!==null&&s.b!==null)){ document.getElementById("scoreError").textContent="Заполните все поля"; return; }
+  const matchesPayload=state.gridRounds[currentRoundIdx].map((m,i)=>({ round_number:currentRoundIdx+1, court_number:m.court, score1:tempScores[i].a, score2:tempScores[i].b }));
+  try { if(state.tournamentId) await api(`/api/tournaments/${state.tournamentId}/scores`,'PUT',{matches:matchesPayload}); } catch(e){ document.getElementById("scoreError").textContent=e.message; return; }
+  state.scores[currentRoundIdx]=tempScores.map(s=>({a:s.a,b:s.b})); save(); scoreModal.classList.remove("active"); renderGrid();
+};
 
-document.getElementById("scoreCancel").addEventListener("click",()=>scoreModal.classList.remove("active"));
-
-document.getElementById("scoreSave").addEventListener("click",async()=>{
-  const allFilled=tempScores.every(s=>s.a!==null&&s.b!==null);
-  if(!allFilled){ document.getElementById("scoreError").textContent="Заполните счет во всех матчах раунда."; return; }
-
-  const round=state.gridRounds[currentRoundIdx];
-  const matchesPayload=round.map((m,i)=>({
-    round_number:currentRoundIdx+1,
-    court_number:m.court,
-    score1:tempScores[i].a,
-    score2:tempScores[i].b
-  }));
-
-  try{
-    if(state.tournamentId){
-      await api('/api/tournaments/'+state.tournamentId+'/scores','PUT',{matches:matchesPayload});
-    }
-  }catch(e){
-    document.getElementById("scoreError").textContent="Не удалось сохранить счет: "+e.message;
-    return;
-  }
-
-  state.scores[currentRoundIdx]=tempScores.map(s=>({a:s.a,b:s.b}));
-  save();
-  scoreModal.classList.remove("active");
-  renderGrid();
-});
-
-/* ============================ завершение ============================ */
-function allScoresFilled(){
-  if(!state.gridRounds.length)return false;
-  if(state.scores.length!==state.gridRounds.length)return false;
-  for(let r=0;r<state.gridRounds.length;r++){
-    const round=state.gridRounds[r], s=state.scores[r];
-    if(!s||s.length!==round.length)return false;
-    for(const m of s){ if(m.a===null||m.a===undefined||m.b===null||m.b===undefined)return false; }
-  }
-  return true;
-}
-function updateFinishButton(){
-  const btn=document.getElementById("finishTournament");
-  if(btn)btn.disabled=!allScoresFilled();
-}
-
+function allScoresFilled(){ return state.gridRounds.length > 0 && state.scores.every(r => r.every(m => m.a !== null && m.b !== null)); }
 function computeStandings(){
-  const stats=state.players.slice(0,state.count).map((p,i)=>({
-    idx:i, name:`${p.last} ${p.first}`.trim(), points:0, wins:0, losses:0
-  }));
-  state.gridRounds.forEach((round,rIdx)=>{
-    const scores=state.scores[rIdx]||[];
-    round.forEach((m,mIdx)=>{
-      const s=scores[mIdx];
-      if(!s||s.a===null||s.b===null)return;
-      const a=stats.find(x=>x.idx===m.aIdx), b=stats.find(x=>x.idx===m.bIdx);
-      if(!a||!b)return;
-      if(s.a>s.b){ a.wins++; a.points+=3; b.losses++; b.points+=(s.b>=8?1:0); }
-      else if(s.b>s.a){ b.wins++; b.points+=3; a.losses++; a.points+=(s.a>=8?1:0); }
-      else{ a.losses++; b.losses++; a.points+=(s.a>=8?1:0); b.points+=(s.b>=8?1:0); }
-    });
-  });
-  stats.sort((x,y)=>y.points-x.points || y.wins-x.wins || x.losses-y.losses);
-  return stats;
+  const stats=state.players.slice(0,state.count).map(p=>({ name:`${p.last} ${p.first}`, points:0, wins:0, losses:0 }));
+  state.gridRounds.forEach((round,rIdx)=>{ round.forEach((m,mIdx)=>{ const s=state.scores[rIdx][mIdx]; if(!s||s.a===null)return;
+    const a=stats[m.aIdx], b=stats[m.bIdx];
+    if(s.a>s.b){ a.wins++; a.points+=3; b.losses++; b.points+=(s.b>=8?1:0); }
+    else { b.wins++; b.points+=3; a.losses++; a.points+=(s.a>=8?1:0); }
+  }); });
+  return stats.sort((x,y)=>y.points-x.points || y.wins-x.wins || x.losses-y.losses);
 }
 
-function renderDone(){
-  const root=document.getElementById("doneContent");
-  root.innerHTML="";
-  const stats=computeStandings();
-  const maxPoints=stats.length?stats[0].points:0;
-  const uniqueWinner=stats.filter(s=>s.points===maxPoints).length===1 && maxPoints>0;
-
-  const head=document.createElement("div");
-  head.className="standings-head";
-  head.innerHTML=`<div>Участник</div><div style="text-align:center">Очки</div><div style="text-align:center">Победы</div><div style="text-align:center">Пор.</div>`;
-  root.append(head);
-
+function renderDoneFromDB(data) {
+  const root=document.getElementById("doneContent"); root.innerHTML="";
+  const stats=data.players; if(!stats.length) return;
+  const maxPts=stats[0].points;
+  const head=document.createElement("div"); head.className="standings-head";
+  head.innerHTML=`<div>Участник</div><div style="text-align:center">Очки</div><div style="text-align:center">Победы</div><div style="text-align:center">Пор.</div>`; root.append(head);
   stats.forEach((s,rank)=>{
-    const isWinner=uniqueWinner && rank===0 && s.points===maxPoints;
-    const row=document.createElement("div");
-    row.className="standing-row"+(isWinner?" standing-winner":"");
-    const name=document.createElement("div"); name.className="standing-name";
-    name.innerHTML=`<span class="rank">${rank+1}.</span>${s.name}${isWinner?' 🏆':''}`;
-    const pts=document.createElement("div"); pts.className="standing-points"; pts.textContent=s.points;
-    const w=document.createElement("div"); w.className="standing-stat"; w.textContent=s.wins;
-    const l=document.createElement("div"); l.className="standing-stat"; l.textContent=s.losses;
-    row.append(name,pts,w,l);
+    const isW = rank===0 && s.points===maxPts && maxPts>0;
+    const row=document.createElement("div"); row.className="standing-row"+(isW?" standing-winner":"");
+    row.innerHTML=`<div class="standing-name"><span class="rank">${rank+1}.</span>${s.last_name} ${s.first_name}${isW?' 🏆':''}</div><div class="standing-points">${s.points}</div><div class="standing-stat">${s.wins}</div><div class="standing-stat">${s.losses}</div>`;
     root.append(row);
   });
 }
 
-document.getElementById("finishTournament").addEventListener("click",async()=>{
-  if(!allScoresFilled())return;
+document.getElementById("finishTournament").onclick = async () => {
+  if(!allScoresFilled()) return;
   const stats=computeStandings();
-
-  try{
-    if(state.tournamentId){
-      // 1) заливаем все счета (на случай правок через "Проверить результаты")
-      const allMatches=[];
-      state.gridRounds.forEach((round,rIdx)=>{
-        round.forEach((m,i)=>{
-          const s=state.scores[rIdx][i];
-          allMatches.push({ round_number:rIdx+1, court_number:m.court, score1:s.a, score2:s.b });
-        });
-      });
-      await api('/api/tournaments/'+state.tournamentId+'/scores','PUT',{matches:allMatches});
-
-      // 2) сохраняем итоговые очки/победы/поражения
-      const standings=stats.map(s=>({
-        player_id:state.players[s.idx].id,
-        points:s.points, wins:s.wins, losses:s.losses
-      }));
-      await api('/api/tournaments/'+state.tournamentId+'/finish','POST',{standings});
-    }
-  }catch(e){
-    alert("Не удалось сохранить результаты турнира: "+e.message); return;
-  }
-
-  renderDone();
+  try {
+    const allMatches=[]; state.gridRounds.forEach((round,rIdx)=>round.forEach((m,i)=>{ const s=state.scores[rIdx][i]; allMatches.push({round_number:rIdx+1,court_number:m.court,score1:s.a,score2:s.b}); }));
+    await api(`/api/tournaments/${state.tournamentId}/scores`,'PUT',{matches:allMatches});
+    await api(`/api/tournaments/${state.tournamentId}/finish`,'POST',{standings:stats.map(s=>({player_id:state.players[s.idx].id,points:s.points,wins:s.wins,losses:s.losses}))});
+  } catch(e) { alert(e.message); return; }
+  
+  document.getElementById("checkResults").style.display = 'block';
+  document.getElementById("saveTournament").style.display = 'block';
+  document.getElementById("doneBack").onclick = () => show('grid');
+  
+  const mockData = { players: stats.map(s=>({last_name:s.name.split(' ')[0], first_name:s.name.split(' ')[1], points:s.points, wins:s.wins, losses:s.losses})) };
+  renderDoneFromDB(mockData);
   show("done");
-});
+};
 
-document.getElementById("checkResults").addEventListener("click",()=>{ renderGrid(); show("grid"); });
+document.getElementById("checkResults").onclick = () => { renderGrid(); show("grid"); };
+document.getElementById("goHome").onclick = () => { localStorage.removeItem("legendTournamentDraft"); location.href = '/'; };
 
-document.getElementById("goHome").addEventListener("click",()=>{
-  // результаты уже сохранены в БД при "Завершить турнир"
-  localStorage.removeItem("legendTournamentDraft");
-  location.reload();
-});
-
-/* ============================ init ============================ */
-if(state.courts){
-  document.querySelectorAll("[data-courts]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.courts)===state.courts));
+// Календарь и время
+const dateModal=document.getElementById("dateModal"), timeModal=document.getElementById("timeModal");
+const months=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+let calState={year:new Date().getFullYear(),month:new Date().getMonth(),selected:null};
+function renderCalendar(){
+  document.getElementById("calTitle").textContent=`${months[calState.month]} ${calState.year}`;
+  const days=document.getElementById("calDays"); days.innerHTML="";
+  const first=new Date(calState.year,calState.month,1), startDay=(first.getDay()+6)%7, totalDays=new Date(calState.year,calState.month+1,0).getDate();
+  for(let i=0;i<startDay;i++) days.appendChild(document.createElement("button")).className="cal-day empty";
+  for(let d=1;d<=totalDays;d++){ const el=document.createElement("button"); el.className="cal-day"; el.textContent=d;
+    if(calState.selected&&calState.selected.d===d&&calState.selected.m===calState.month&&calState.selected.y===calState.year) el.classList.add("selected");
+    el.onclick=()=>{ calState.selected={y:calState.year,m:calState.month,d}; renderCalendar(); }; days.append(el); }
 }
-selectCount(counts.includes(state.count)?state.count:8);
+document.getElementById("dateDisplay").onclick=()=>{ if(state.date){ const p=state.date.split("-").map(Number); calState={year:p[0],month:p[1]-1,selected:{y:p[0],m:p[1]-1,d:p[2]}}; } else { const t=new Date(); calState={year:t.getFullYear(),month:t.getMonth(),selected:null}; } renderCalendar(); dateModal.classList.add("active"); };
+document.getElementById("calPrev").onclick=()=>{ calState.month--; if(calState.month<0){calState.month=11;calState.year--;} renderCalendar(); };
+document.getElementById("calNext").onclick=()=>{ calState.month++; if(calState.month>11){calState.month=0;calState.year++;} renderCalendar(); };
+document.getElementById("calCancel").onclick=()=>dateModal.classList.remove("active");
+document.getElementById("calDone").onclick=()=>{ if(calState.selected){ state.date=`${calState.selected.y}-${String(calState.selected.m+1).padStart(2,"0")}-${String(calState.selected.d).padStart(2,"0")}`; save(); updateDateDisplay(); } dateModal.classList.remove("active"); };
+
+let tState={hour:null,minute:null};
+function renderTime(){
+  const hg=document.getElementById("hourGrid"), mg=document.getElementById("minuteGrid"); hg.innerHTML=""; mg.innerHTML="";
+  for(let h=0;h<24;h++){ const b=document.createElement("button"); b.className="hour-btn"+(tState.hour===h?" selected":""); b.textContent=String(h).padStart(2,"0"); b.onclick=()=>{ tState.hour=h; renderTime(); }; hg.append(b); }
+  ["00","30"].forEach(m=>{ const b=document.createElement("button"); b.className="minute-btn"+(tState.minute===m?" selected":""); b.textContent=":"+m; b.onclick=()=>{ tState.minute=m; renderTime(); }; mg.append(b); });
+}
+document.getElementById("timeDisplay").onclick=()=>{ if(state.time){ const [h,m]=state.time.split(":"); tState={hour:Number(h),minute:m}; } else { tState={hour:null,minute:null}; } renderTime(); timeModal.classList.add("active"); };
+document.getElementById("timeCancel").onclick=()=>timeModal.classList.remove("active");
+document.getElementById("timeDone").onclick=()=>{ if(tState.hour!==null&&tState.minute!==null){ state.time=`${String(tState.hour).padStart(2,"0")}:${tState.minute}`; save(); updateTimeDisplay(); } timeModal.classList.remove("active"); };
+
 syncInputs();
-
-if(
-  state.players.length===state.count &&
-  state.players.every(p=>p&&p.first&&p.last&&p.id) &&
-  state.date && state.time && state.courts
-){
-  renderSummary();
-}
-
-// проверка доступности сервера
-fetch('/api/health').catch(()=>{
-  console.warn('⚠ Сервер БД недоступен. Запустите `npm start` в папке проекта.');
-});
 </script>
 </body>
 </html>
