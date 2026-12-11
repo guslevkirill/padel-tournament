@@ -30,7 +30,7 @@ h2{font-size:25px;line-height:1.2;margin:8px 0 28px;font-weight:720;letter-spaci
 .step{font-size:13px;color:var(--muted)}
 .field-label{display:block;color:var(--muted);font-size:14px;margin:0 0 9px}
 .field{margin-bottom:23px}
-input[type=text]{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--text);font-size:17px;min-height:56px;outline:none}
+input[type=text],input[type=url]{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--text);font-size:17px;min-height:56px;outline:none}
 input:focus{border-color:var(--accent)}
 input::placeholder{color:#7f8983}
 .actions{margin-top:auto;padding-top:24px}
@@ -93,8 +93,8 @@ input::placeholder{color:#7f8983}
 .cal-nav-btn{background:var(--panel2);border:0;color:var(--text);width:40px;height:40px;border-radius:12px;font-size:20px;line-height:1}
 .cal-title{font-weight:650;font-size:17px}
 .cal-weekdays,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-weekday{text-align:center;font-size:12px;color:var(--muted);padding:6px 0}
 .cal-day{background:var(--panel2);border:0;color:var(--text);aspect-ratio:1;border-radius:12px;font-size:15px;padding:0}
-.cal-day{background:var(--panel2);border:0;color:var(--text);aspect-ratio:1;border-radius:12px;font-size:15px}
 .cal-day.empty{background:transparent;pointer-events:none}
 .cal-day.selected{background:var(--accent);color:#1b2112;font-weight:700}
 .cal-day.today{border:1px solid var(--accent)}
@@ -142,13 +142,9 @@ input::placeholder{color:#7f8983}
         <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
         История
       </button>
-      <button class="secondary" id="nav-players">
+      <button class="secondary" id="nav-players" style="grid-column:span 2; flex-direction:row;">
         <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-        Игроки
-      </button>
-      <button class="secondary" id="nav-share">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
-        Поделиться
+        Все игроки
       </button>
     </div>
   </section>
@@ -195,10 +191,13 @@ input::placeholder{color:#7f8983}
   </section>
 
   <section class="screen" id="summary">
-    <div class="top"><button class="back" data-back="players">‹</button><span class="step">Проверка данных</span></div>
+    <div class="top"><button class="back" data-back="players" id="summaryBack">‹</button><span class="step">Проверка данных</span></div>
     <h2>Данные турнира</h2>
     <div id="summaryContent"></div>
-    <div class="actions"><button class="primary" id="buildGrid">Сформировать сетку</button></div>
+    <div class="actions">
+      <button class="primary" id="buildGrid">Сформировать сетку</button>
+      <button class="secondary" id="exitToPlanned" style="display:none; margin-top:12px;">Вернуться в список</button>
+    </div>
   </section>
 
   <section class="screen" id="grid">
@@ -237,13 +236,6 @@ input::placeholder{color:#7f8983}
     <div id="playersList" style="flex:1; overflow-y:auto;"></div>
   </section>
 
-  <section class="screen" id="share">
-    <div class="top"><button class="back" data-back="home">‹</button><span class="step">Поделиться</span></div>
-    <h2>Выберите турнир</h2>
-    <p class="subtitle" style="margin-bottom:20px">Нажмите на турнир, чтобы скопировать ссылку для друзей</p>
-    <div id="shareList" style="flex:1; overflow-y:auto;"></div>
-  </section>
-
   <section class="screen" id="join">
     <h2>Запись на турнир</h2>
     <div id="joinInfo" style="margin-bottom:20px"></div>
@@ -276,11 +268,19 @@ input::placeholder{color:#7f8983}
     <div id="scoreContent"></div><div class="error" id="scoreError"></div>
   </div>
 </div>
+<div class="modal" id="shareModal">
+  <div class="modal-sheet">
+    <div class="modal-header"><button class="modal-btn muted" id="shareCancel">Закрыть</button><div class="modal-title">Ссылка на турнир</div><button class="modal-btn" style="opacity:0">.</button></div>
+    <p style="font-size:14px;color:var(--muted);margin-top:0">Отправьте эту ссылку друзьям, чтобы они могли записаться на турнир.</p>
+    <input type="url" id="shareLinkInput" readonly style="margin-bottom:16px">
+    <button class="primary" id="copyLinkBtn">Копировать ссылку</button>
+  </div>
+</div>
 
 <script>
-const DRAFT_VERSION = 5;
+const DRAFT_VERSION = 6;
 const state = { date:"", time:"", courts:null, count:8, players:[], playerIndex:0, editMode:false, flowReturnToSummary:false, gridRounds:[], scores:[], tournamentId:null };
-const screens = ["home","date","courts","count","players","summary","grid","done","planned","history","players-list","share","join"];
+const screens = ["home","date","courts","count","players","summary","grid","done","planned","history","players-list","join"];
 const show = (id) => screens.forEach(s => document.getElementById(s).classList.toggle("active", s === id));
 
 async function api(path, method = 'GET', body = null) {
@@ -321,9 +321,7 @@ async function initJoin(id) {
         window.location.href = '/';
       } catch(e) { document.getElementById('joinError').textContent = e.message; }
     };
-  } catch(e) {
-    alert('Ошибка: Турнир не найден'); window.location.href = '/';
-  }
+  } catch(e) { alert('Ошибка: Турнир не найден'); window.location.href = '/'; }
 }
 
 function fmtDate(s){ if(!s)return ""; const [y,m,d]=s.split("-"); return `${d}.${m}.${y}`; }
@@ -334,7 +332,6 @@ load();
 document.getElementById("nav-planned").onclick = () => { loadPlanned(); show("planned"); };
 document.getElementById("nav-history").onclick = () => { loadHistory(); show("history"); };
 document.getElementById("nav-players").onclick = () => { loadPlayers(); show("players-list"); };
-document.getElementById("nav-share").onclick = () => { loadShareList(); show("share"); };
 
 async function loadPlanned() {
   const list = await api('/api/tournaments?status=planned');
@@ -342,21 +339,53 @@ async function loadPlanned() {
   if (!list.length) { root.innerHTML = '<div class="empty">Нет запланированных турниров</div>'; return; }
   list.forEach(t => {
     const el = document.createElement('div'); el.className = 'summary-section';
-    el.innerHTML = `<div class="summary-head"><div><div class="summary-label">${fmtDate(t.date)} в ${t.time}</div><div class="summary-value">${t.players_total} / ${t.players_count} игроков, ${t.courts} корт(а)</div></div><button class="edit" style="width:auto;padding:0 12px;font-size:14px">Открыть</button></div>`;
-    el.querySelector('button').onclick = () => loadTournamentToEdit(t.id);
+    el.innerHTML = `<div class="summary-head">
+      <div>
+        <div class="summary-label">${fmtDate(t.date)} в ${t.time}</div>
+        <div class="summary-value">${t.players_total} / ${t.players_count} игроков, ${t.courts} корт(а)</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="secondary" style="width:auto; padding:8px 12px; font-size:18px;" onclick="openShareModal(${t.id})" title="Поделиться">🔗</button>
+        <button class="edit" style="width:auto;padding:0 12px;font-size:14px" onclick="loadTournamentToEdit(${t.id})">Открыть</button>
+      </div>
+    </div>`;
     root.appendChild(el);
   });
 }
 
-async function loadTournamentToEdit(id) {
+window.openShareModal = (id) => {
+  const url = window.location.origin + window.location.pathname + '?join=' + id;
+  document.getElementById('shareLinkInput').value = url;
+  document.getElementById('shareModal').classList.add('active');
+};
+
+document.getElementById('shareCancel').onclick = () => document.getElementById('shareModal').classList.remove('active');
+document.getElementById('copyLinkBtn').onclick = () => {
+  const input = document.getElementById('shareLinkInput');
+  input.select();
+  navigator.clipboard.writeText(input.value);
+  alert('Ссылка скопирована!');
+  document.getElementById('shareModal').classList.remove('active');
+};
+
+window.loadTournamentToEdit = async (id) => {
   const data = await api(`/api/tournaments/${id}`);
-  state.tournamentId = id; state.date = data.tournament.date; state.time = data.tournament.time; state.courts = data.tournament.courts; state.count = data.tournament.players_count;
+  state.tournamentId = id; 
+  state.date = data.tournament.date; 
+  state.time = data.tournament.time; 
+  state.courts = data.tournament.courts; 
+  state.count = data.tournament.players_count;
+  
   state.players = data.players.map(p => ({ id: p.id, first: p.first_name, last: p.last_name }));
   while (state.players.length < state.count) state.players.push({ first: '', last: '' });
-  state.playerIndex = state.players.findIndex(p => !p.first || !p.last);
-  if (state.playerIndex === -1) { renderSummary(); show('summary'); }
-  else { showPlayer(state.playerIndex); }
-}
+
+  renderSummary(); 
+  show('summary');
+  
+  document.getElementById('exitToPlanned').style.display = 'block';
+  document.getElementById('summaryBack').onclick = () => { loadPlanned(); show('planned'); };
+  document.getElementById('summaryBack').removeAttribute('data-back');
+};
 
 async function loadHistory() {
   const list = await api('/api/tournaments?status=finished');
@@ -364,20 +393,19 @@ async function loadHistory() {
   if (!list.length) { root.innerHTML = '<div class="empty">Нет прошедших турниров</div>'; return; }
   list.forEach(t => {
     const el = document.createElement('div'); el.className = 'summary-section';
-    el.innerHTML = `<div class="summary-head"><div><div class="summary-label">${fmtDate(t.date)}</div><div class="summary-value" style="font-size:14px;margin-top:4px">${t.players_total} уч. • Победитель: <span style="color:var(--accent)">${t.winner_name || 'Нет'}</span></div></div><button class="edit" style="width:auto;padding:0 12px;font-size:14px">Итоги</button></div>`;
-    el.querySelector('button').onclick = () => viewHistory(t.id);
+    el.innerHTML = `<div class="summary-head"><div><div class="summary-label">${fmtDate(t.date)}</div><div class="summary-value" style="font-size:14px;margin-top:4px">${t.players_total} уч. • Победитель: <span style="color:var(--accent)">${t.winner_name || 'Нет'}</span></div></div><button class="edit" style="width:auto;padding:0 12px;font-size:14px" onclick="viewHistory(${t.id})">Итоги</button></div>`;
     root.appendChild(el);
   });
 }
 
-async function viewHistory(id) {
+window.viewHistory = async (id) => {
   const data = await api(`/api/tournaments/${id}`);
   renderDoneFromDB(data);
   document.getElementById('checkResults').style.display = 'none';
   document.getElementById('saveTournament').style.display = 'none';
   document.getElementById('doneBack').onclick = () => show('history');
   show('done');
-}
+};
 
 async function loadPlayers() {
   const list = await api('/api/players/stats');
@@ -392,29 +420,20 @@ async function loadPlayers() {
   });
 }
 
-async function loadShareList() {
-  const list = await api('/api/tournaments?status=planned');
-  const root = document.getElementById('shareList'); root.innerHTML = '';
-  if (!list.length) { root.innerHTML = '<div class="empty">Нет запланированных турниров</div>'; return; }
-  list.forEach(t => {
-    const el = document.createElement('div'); el.className = 'summary-section';
-    el.innerHTML = `<div class="summary-head"><div><div class="summary-label">${fmtDate(t.date)}</div><div class="summary-value">${t.courts} корт(а)</div></div><button class="edit" style="width:auto;padding:0 12px;font-size:14px">Ссылка</button></div>`;
-    el.querySelector('button').onclick = () => {
-      const url = window.location.origin + window.location.pathname + '?join=' + t.id;
-      navigator.clipboard.writeText(url);
-      alert('Ссылка скопирована: ' + url);
-    };
-    root.appendChild(el);
-  });
-}
-
 const dateDisplay = document.getElementById("dateDisplay"), timeDisplay = document.getElementById("timeDisplay");
 function updateDateDisplay(){ dateDisplay.innerHTML = state.date ? `<span>${fmtDate(state.date)}</span><span class="chev">›</span>` : `<span class="placeholder">Выберите дату</span><span class="chev">›</span>`; }
 function updateTimeDisplay(){ timeDisplay.innerHTML = state.time ? `<span>${state.time}</span><span class="chev">›</span>` : `<span class="placeholder">Выберите время</span><span class="chev">›</span>`; }
 function syncInputs(){ updateDateDisplay(); updateTimeDisplay(); }
 
-document.getElementById("create").onclick = () => { state.editMode=false; state.flowReturnToSummary=false; state.tournamentId=null; state.players=[]; state.gridRounds=[]; state.scores=[]; save(); show("date"); syncInputs(); };
-document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back));
+document.getElementById("create").onclick = () => { 
+  state.tournamentId=null; state.players=[]; state.gridRounds=[]; state.scores=[]; save(); 
+  document.getElementById('exitToPlanned').style.display = 'none';
+  const sBack = document.getElementById('summaryBack'); sBack.setAttribute('data-back', 'players'); 
+  sBack.onclick = () => show('players');
+  show("date"); syncInputs(); 
+};
+
+document.querySelectorAll("[data-back]").forEach(b => { b.onclick = () => show(b.dataset.back); });
 document.getElementById("dateNext").onclick = () => { if(!state.date||!state.time) return; save(); show("courts"); };
 document.querySelectorAll("[data-courts]").forEach(b => b.onclick = () => { state.courts=Number(b.dataset.courts); document.querySelectorAll("[data-courts]").forEach(x=>x.classList.toggle("selected",x===b)); save(); });
 document.getElementById("courtsNext").onclick = () => show("count");
@@ -428,7 +447,7 @@ selectCount(state.count);
 
 document.getElementById("countNext").onclick = () => {
   state.players = Array.from({length: state.count}, (_,i) => state.players[i] || {first:"",last:""});
-  save(); state.playerIndex = 0; state.editMode = false; showPlayer(0);
+  save(); state.playerIndex = 0; showPlayer(0);
 };
 
 document.getElementById("saveAsPlanned").onclick = async () => {
@@ -444,16 +463,25 @@ document.getElementById("saveAsPlanned").onclick = async () => {
 function showPlayer(i) {
   state.playerIndex=i; const p=state.players[i]||{first:"",last:""};
   document.getElementById("playerTitle").textContent=`Игрок №${i+1}`; document.getElementById("playerStep").textContent=`Игрок ${i+1} из ${state.count}`;
-  document.getElementById("lastName").value=p.last; document.getElementById("firstName").value=p.first;
-  document.getElementById("playerError").textContent=""; document.getElementById("playerNext").textContent = (i===state.count-1) ? "Готово" : "Далее";
+  document.getElementById("lastName").value=p.last || ''; document.getElementById("firstName").value=p.first || '';
+  document.getElementById("playerError").textContent=""; 
+  document.getElementById("playerNext").textContent = state.tournamentId ? "Сохранить" : ((i===state.count-1) ? "Готово" : "Далее");
   show("players");
 }
-document.getElementById("playersBack").onclick = () => { if(state.playerIndex>0) showPlayer(state.playerIndex-1); else show("count"); };
+
+document.getElementById("playersBack").onclick = () => { 
+  if(state.tournamentId) { renderSummary(); show("summary"); }
+  else if(state.playerIndex>0) showPlayer(state.playerIndex-1); 
+  else show("count"); 
+};
+
 document.getElementById("playerNext").onclick = async () => {
   const last=document.getElementById("lastName").value.trim(), first=document.getElementById("firstName").value.trim();
   if(!last||!first) { document.getElementById("playerError").textContent="Заполните поля"; return; }
   try { const p = await api('/api/players','POST',{first_name:first,last_name:last}); state.players[state.playerIndex]={first,last,id:p.id}; save(); } catch(e) { document.getElementById("playerError").textContent=e.message; return; }
-  if(state.playerIndex<state.count-1) showPlayer(state.playerIndex+1);
+  
+  if(state.tournamentId) { renderSummary(); show("summary"); }
+  else if(state.playerIndex<state.count-1) showPlayer(state.playerIndex+1);
   else { renderSummary(); show("summary"); }
 };
 
@@ -461,9 +489,17 @@ function renderSummary() {
   const root=document.getElementById("summaryContent"); root.innerHTML="";
   const mkSection = (l,v) => { const el=document.createElement("div"); el.className="summary-section"; el.innerHTML=`<div class="summary-label">${l}</div><div class="summary-value">${v}</div>`; return el; };
   root.append(mkSection("Дата", fmtDate(state.date)), mkSection("Время", state.time), mkSection("Кортов", state.courts), mkSection("Игроков", state.count));
+  
   const list=document.createElement("div"); list.className="summary-section"; list.innerHTML=`<div class="summary-label">Список игроков</div>`;
   const rows=document.createElement("div"); rows.className="players-list";
-  state.players.slice(0,state.count).forEach((p,i)=>{ const r=document.createElement("div"); r.className="player-row"; r.innerHTML=`<div class="player-name">${i+1}. ${p.last} ${p.first}</div>`; rows.append(r); });
+  
+  state.players.slice(0,state.count).forEach((p,i)=>{ 
+    const r=document.createElement("div"); r.className="player-row"; 
+    const name = (p.first||p.last) ? `${p.last} ${p.first}` : '<span style="color:var(--muted)">Не заполнено</span>';
+    r.innerHTML=`<div class="player-name">${i+1}. ${name}</div>`;
+    const btn = document.createElement("button"); btn.className="edit"; btn.textContent="✎"; btn.onclick = () => showPlayer(i);
+    r.appendChild(btn); rows.append(r); 
+  });
   list.append(rows); root.append(list); save();
 }
 
@@ -485,12 +521,16 @@ function buildRounds(){
 }
 
 document.getElementById("buildGrid").onclick = async () => {
-  const players = state.players.slice(0, state.count);
-  if(players.some(p => !p.first || !p.last || !p.id)) { alert("Заполните всех игроков"); return; }
+  const activePlayers = state.players.filter(p => p.id);
+  if(activePlayers.length < 4 || activePlayers.length % 2 !== 0) { alert("Для создания сетки нужно минимум 4 игрока (четное количество)."); return; }
+  
+  state.players = activePlayers;
+  state.count = activePlayers.length;
+  
   const rounds = buildRounds();
   try {
     if(state.tournamentId) await api('/api/tournaments/'+state.tournamentId, 'DELETE');
-    const payload = { date: state.date, time: state.time, courts: state.courts, players, rounds: rounds.map((r, i) => ({ roundNumber: i+1, matches: r.map(m => ({ court: m.court, player1Id: players[m.aIdx].id, player2Id: players[m.bIdx].id })) })) };
+    const payload = { date: state.date, time: state.time, courts: state.courts, players: state.players, rounds: rounds.map((r, i) => ({ roundNumber: i+1, matches: r.map(m => ({ court: m.court, player1Id: state.players[m.aIdx].id, player2Id: state.players[m.bIdx].id })) })) };
     const res = await api('/api/tournaments', 'POST', payload);
     state.tournamentId = res.id;
   } catch(e) { alert("Ошибка создания: " + e.message); return; }
