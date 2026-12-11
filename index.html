@@ -114,7 +114,6 @@ input::placeholder{color:#7f8983}
 .score-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 0;border-radius:8px;font-size:14px;font-weight:600}
 .score-btn.selected{background:var(--accent);color:#1b2112;border-color:var(--accent)}
 
-/* Главное меню */
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:320px;margin-top:22px}
 .menu-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 10px;border-radius:16px;font-weight:600;font-size:14px}
 .menu-grid button svg{width:28px;height:28px}
@@ -220,7 +219,6 @@ input::placeholder{color:#7f8983}
     </div>
   </section>
 
-  <!-- Новые экраны -->
   <section class="screen" id="planned">
     <div class="top"><button class="back" data-back="home">‹</button><span class="step">Запланированные</span></div>
     <h2>Запланированные турниры</h2>
@@ -258,7 +256,6 @@ input::placeholder{color:#7f8983}
   </section>
 </main>
 
-<!-- Модальные окна -->
 <div class="modal" id="dateModal">
   <div class="modal-sheet">
     <div class="modal-header"><button class="modal-btn muted" id="calCancel">Отмена</button><div class="modal-title">Дата</div><button class="modal-btn" id="calDone">Готово</button></div>
@@ -281,7 +278,7 @@ input::placeholder{color:#7f8983}
 </div>
 
 <script>
-const DRAFT_VERSION = 4;
+const DRAFT_VERSION = 5;
 const state = { date:"", time:"", courts:null, count:8, players:[], playerIndex:0, editMode:false, flowReturnToSummary:false, gridRounds:[], scores:[], tournamentId:null };
 const screens = ["home","date","courts","count","players","summary","grid","done","planned","history","players-list","share","join"];
 const show = (id) => screens.forEach(s => document.getElementById(s).classList.toggle("active", s === id));
@@ -296,15 +293,11 @@ async function api(path, method = 'GET', body = null) {
   return data;
 }
 
-// Инициализация при загрузке (проверка на Join)
 window.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
   const joinId = params.get('join');
-  if (joinId) {
-    initJoin(joinId);
-  } else {
-    show('home');
-  }
+  if (joinId) initJoin(joinId);
+  else show('home');
 });
 
 async function initJoin(id) {
@@ -338,7 +331,6 @@ function save(){ try{ localStorage.setItem("legendTournamentDraft",JSON.stringif
 function load(){ try{ const x=JSON.parse(localStorage.getItem("legendTournamentDraft")); if(x&&x.version===DRAFT_VERSION){ Object.assign(state,x); state.flowReturnToSummary=false; state.editMode=false; if(!Array.isArray(state.gridRounds))state.gridRounds=[]; if(!Array.isArray(state.scores))state.scores=[]; } }catch(e){} }
 load();
 
-// Главное меню
 document.getElementById("nav-planned").onclick = () => { loadPlanned(); show("planned"); };
 document.getElementById("nav-history").onclick = () => { loadHistory(); show("history"); };
 document.getElementById("nav-players").onclick = () => { loadPlayers(); show("players-list"); };
@@ -350,7 +342,7 @@ async function loadPlanned() {
   if (!list.length) { root.innerHTML = '<div class="empty">Нет запланированных турниров</div>'; return; }
   list.forEach(t => {
     const el = document.createElement('div'); el.className = 'summary-section';
-    el.innerHTML = `<div class="summary-head"><div><div class="summary-label">${fmtDate(t.date)} в ${t.time}</div><div class="summary-value">${t.players_count} игроков, ${t.courts} корт(а)</div></div><button class="edit" style="width:auto;padding:0 12px;font-size:14px">Открыть</button></div>`;
+    el.innerHTML = `<div class="summary-head"><div><div class="summary-label">${fmtDate(t.date)} в ${t.time}</div><div class="summary-value">${t.players_total} / ${t.players_count} игроков, ${t.courts} корт(а)</div></div><button class="edit" style="width:auto;padding:0 12px;font-size:14px">Открыть</button></div>`;
     el.querySelector('button').onclick = () => loadTournamentToEdit(t.id);
     root.appendChild(el);
   });
@@ -359,10 +351,8 @@ async function loadPlanned() {
 async function loadTournamentToEdit(id) {
   const data = await api(`/api/tournaments/${id}`);
   state.tournamentId = id; state.date = data.tournament.date; state.time = data.tournament.time; state.courts = data.tournament.courts; state.count = data.tournament.players_count;
-  
   state.players = data.players.map(p => ({ id: p.id, first: p.first_name, last: p.last_name }));
   while (state.players.length < state.count) state.players.push({ first: '', last: '' });
-  
   state.playerIndex = state.players.findIndex(p => !p.first || !p.last);
   if (state.playerIndex === -1) { renderSummary(); show('summary'); }
   else { showPlayer(state.playerIndex); }
@@ -418,7 +408,6 @@ async function loadShareList() {
   });
 }
 
-// Создание и редактирование
 const dateDisplay = document.getElementById("dateDisplay"), timeDisplay = document.getElementById("timeDisplay");
 function updateDateDisplay(){ dateDisplay.innerHTML = state.date ? `<span>${fmtDate(state.date)}</span><span class="chev">›</span>` : `<span class="placeholder">Выберите дату</span><span class="chev">›</span>`; }
 function updateTimeDisplay(){ timeDisplay.innerHTML = state.time ? `<span>${state.time}</span><span class="chev">›</span>` : `<span class="placeholder">Выберите время</span><span class="chev">›</span>`; }
@@ -478,7 +467,6 @@ function renderSummary() {
   list.append(rows); root.append(list); save();
 }
 
-// Сетка (buildRounds)
 function buildRounds(){
   const n=state.count; const rounds=[]; if(n<2)return rounds;
   const allMatches=[]; const idx=Array.from({length:n},(_,i)=>i); const half=n/2;
@@ -605,7 +593,6 @@ document.getElementById("finishTournament").onclick = async () => {
 document.getElementById("checkResults").onclick = () => { renderGrid(); show("grid"); };
 document.getElementById("goHome").onclick = () => { localStorage.removeItem("legendTournamentDraft"); location.href = '/'; };
 
-// Календарь и время
 const dateModal=document.getElementById("dateModal"), timeModal=document.getElementById("timeModal");
 const months=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
 let calState={year:new Date().getFullYear(),month:new Date().getMonth(),selected:null};
